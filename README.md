@@ -26,7 +26,7 @@
 ## 安装配置
 
 ```bash
-git clone https://github.com/liuxin4566-web/hcl-mcp.git
+git clone https://github.com/6611865/hcl-mcp.git
 cd hcl-mcp
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt

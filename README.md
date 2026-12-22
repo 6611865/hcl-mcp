@@ -21,18 +21,26 @@
 
 - Windows + H3C HCL 5.10.3（需先启动 HCL GUI，使 `SimwareWrapper` 监听 `127.0.0.1:16600`）
 - VirtualBox（HCL 自带的 6.0.14 即可，`VBoxManage.exe` 须在配置路径可找到）
-- Python 3.10+，`pip install -r requirements.txt`
+- Python 3.10+
 
 ## 安装配置
 
-在 MCP 客户端（Trae / Claude Desktop / Cursor 等）的 MCP 配置中添加：
+```bash
+git clone https://github.com/liuxin4566-web/hcl-mcp.git
+cd hcl-mcp
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+```
+
+在 MCP 客户端（Trae / Claude Desktop / Cursor / WorkBuddy 等）的 MCP 配置中添加（`<项目路径>` 换成你克隆下来的实际目录，例如 `C:\mcp-servers\hcl-mcp`）：
 
 ```json
 {
   "mcpServers": {
     "hcl-mcp": {
-      "command": "python",
-      "args": ["E:\\mcps\\hcl-mcp\\server.py"],
+      "type": "stdio",
+      "command": "<项目路径>\\.venv\\Scripts\\python.exe",
+      "args": ["<项目路径>\\server.py"],
       "env": {
         "HCL_VERSION_DIR": "C:\\Program Files (x86)\\HCL\\version",
         "HCL_VBOXMANAGE": "C:\\Program Files\\Oracle\\VirtualBox\\VBoxManage.exe"
@@ -45,8 +53,8 @@
 | 环境变量 | 默认值 | 说明 |
 |----------|--------|------|
 | `HCL_WRAPPER_PORT` | `16600` | SimwareWrapper 端口 |
-| `HCL_VERSION_DIR` | `E:\Program Files (x86)\HCL\version` | HCL version 目录 |
-| `HCL_VBOXMANAGE` | `E:\Program Files\Oracle\VirtualBox\VBoxManage.exe` | VBoxManage 路径 |
+| `HCL_VERSION_DIR` | `C:\Program Files (x86)\HCL\version` | HCL version 目录（HCL 装在非默认盘时须手动指定） |
+| `HCL_VBOXMANAGE` | `C:\Program Files\Oracle\VirtualBox\VBoxManage.exe` | VBoxManage 路径（同上） |
 
 ## 快速上手（agent 视角）
 
@@ -72,9 +80,9 @@
 ## 测试
 
 ```bash
-# 需要 HCL GUI 已启动
-python test_smoke.py   # 冒烟测试: 建拓扑→加设备→建链→巡检→清理
-python test_e2e.py     # 端到端: 含启动设备与 console 交互
+# 需要 HCL GUI 已启动，且已激活 .venv
+.venv\Scripts\python test_smoke.py   # 冒烟测试: 建拓扑→加设备→建链→巡检→清理
+.venv\Scripts\python test_e2e.py     # 端到端: 含启动设备与 console 交互
 ```
 
 ## 协议要点（逆向自 SimwareWrapper）

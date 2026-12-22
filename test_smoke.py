@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""部署副本冒烟测试: E:\mcps\hcl-mcp\server.py"""
+"""冒烟测试: 建拓扑→加设备→建链→巡检→清理"""
 import asyncio
 import os
 import sys

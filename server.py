@@ -30,8 +30,8 @@ from mcp.server.fastmcp import FastMCP
 WRAPPER_HOST = "127.0.0.1"
 WRAPPER_PORT = int(os.environ.get("HCL_WRAPPER_PORT", "16600"))
 # 以下两个路径随机器而异, 可用环境变量覆盖
-VERSION_DIR = os.environ.get("HCL_VERSION_DIR", r"E:\Program Files (x86)\HCL\version")
-VBOXMANAGE = os.environ.get("HCL_VBOXMANAGE", r"E:\Program Files\Oracle\VirtualBox\VBoxManage.exe")
+VERSION_DIR = os.environ.get("HCL_VERSION_DIR", r"C:\Program Files (x86)\HCL\version")
+VBOXMANAGE = os.environ.get("HCL_VBOXMANAGE", r"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe")
 # 拓扑名按进程启动唯一化: 一次失败的 create 会将该 topo 名在 Wrapper 进程内永久烧毁
 # (实测 SimwareVM.py:700 IndexError 后同名拓扑所有 create 必败, 仅 Wrapper 重启可解)
 _BOOT_TAG = time.strftime("%H%M%S")
